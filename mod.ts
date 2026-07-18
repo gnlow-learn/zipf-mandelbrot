@@ -1,4 +1,4 @@
-import { arr } from "http://gnlow.dev/util@0.1.0"
+import { arr } from "https://gnlow.dev/util@0.1.0"
 import { Danjo } from "https://gnlow.dev/danjo@0.2.0"
 
 export class ZipfMandelbrot {
