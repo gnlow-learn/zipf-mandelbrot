@@ -37,7 +37,7 @@ export class ZipfMandelbrot {
         return Math.round(
             Danjo.f((i: number) => this.prefixSum.at(i)!)
                 .restrict(0, this.n - 1)
-                .bisect(p, { xPrec: 0.4, maxTrial: 10 })
+                .bisect(p, { xPrec: 0.4, maxTrial: 20 })
         )
     }
 }
