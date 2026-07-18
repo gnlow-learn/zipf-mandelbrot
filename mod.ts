@@ -20,11 +20,11 @@ export class ZipfMandelbrot {
 
     cdf(r: number) {
         const idx = Math.floor(r)
-        return idx < 0
-            ? 0
-            : idx >= this.n
-                ? 1
-                : this.prefixSum[idx]
+        return (
+            idx < 0 ? 0 :
+            idx >= this.n ? 1 :
+            this.prefixSum[idx]
+        )
     }
 
     pmf(r: number) {
