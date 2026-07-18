@@ -9,10 +9,10 @@ Deno.test("basic", () => {
 
     assertAlmostEquals(
         arr(100)
-            .map((i) => zm.pmf(i+1))
+            .map(i => zm.pmf(i))
             .reduce((a, b) => a+b, 0),
         1
     )
 
-    assertEquals(zm.icdf(0.5), 4)
+    assertEquals(zm.icdf(0.5), 3)
 })

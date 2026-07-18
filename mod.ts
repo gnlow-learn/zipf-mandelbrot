@@ -9,7 +9,7 @@ export class ZipfMandelbrot {
         readonly q: number,
         readonly n: number,
     ) {
-        const weights = arr(n).map((r) => 1 / (r+q)**s)
+        const weights = arr(n).map(r => 1 / (r+q)**s)
         const total = weights.reduce((a, b) => a+b, 0)
         
         this.prefixSum = weights.reduce((acc, w) => [
@@ -19,7 +19,7 @@ export class ZipfMandelbrot {
     }
 
     cdf(r: number) {
-        const idx = Math.floor(r) - 1
+        const idx = Math.floor(r)
         return idx < 0
             ? 0
             : idx >= this.n
@@ -28,17 +28,16 @@ export class ZipfMandelbrot {
     }
 
     pmf(r: number) {
-        return (r < 1 || r > this.n)
+        return (r < 0 || r >= this.n)
             ? 0
             : this.cdf(r) - this.cdf(r - 1)
     }
 
     icdf(p: number) {
-        return Math.round(Danjo.f((r: number) => this.cdf(r))
-            .restrict(1, this.n)
-            .bisect(p, {
-                xPrec: 0.4,
-                maxTrial: 20,
-            }))
+        return Math.round(
+            Danjo.f((i: number) => this.prefixSum.at(i)!)
+                .restrict(0, this.n - 1)
+                .bisect(p, { xPrec: 0.4, maxTrial: 10 })
+        )
     }
 }
